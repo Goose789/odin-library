@@ -89,6 +89,7 @@ span {
 
 .formButtons > button {
   grid-area: 1/1;
+  cursor: pointer;
 }
 
 .formButtons button:first-child {
