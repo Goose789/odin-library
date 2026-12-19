@@ -64,9 +64,9 @@ function displayBooks () {
             const bookReadInput = document.createElement("input");
             const bookReadLabel = document.createElement("label");
             bookReadInput.type = "checkbox";
-            bookReadInput.id = "read";
-            bookReadLabel.htmlFor = "read";
-            bookReadLabel.textContent = "Read";
+            bookReadInput.id = `read-${myLibrary[i].id}`;
+            bookReadLabel.htmlFor = `read-${myLibrary[i].id}`;
+            bookReadLabel.className = "bookReadLabel";
             // adds the book id as an attribute of the input
             bookReadInput.dataset.bookId = myLibrary[i].id;
             bookReadInput.className = "readInput";
@@ -74,6 +74,9 @@ function displayBooks () {
             //if the book is read, check the box
             if (`${myLibrary[i].read}` === "read") {
                 bookReadInput.checked = true;
+                bookReadLabel.textContent = "Read";
+            } else {
+                bookReadLabel.textContent = "Not Read";
             }
 
             //adds the elements to the page
@@ -159,16 +162,21 @@ gridContainer.addEventListener("click", (event) => {
         const bookId = bookReadInput.dataset.bookId;
         //store the book my Library index in index
         const index = myLibrary.findIndex((book) => book.id = bookId);
+
+        const bookReadLabel = document.querySelector(`label[for="read-${bookId}"]`);
         //if index exist
         if (index != -1) {
             //if the click check the box
             if (event.target.checked) {
                 //update myLibrary[index].read to read
                 myLibrary[index].read = "read";
+                bookReadLabel.textContent = "Read";
             //if the click uncheck the box
             } else {
-            //update myLibrary[index].read to not read
-            myLibrary[index].read = "not read"
+                //update myLibrary[index].read to not read
+                myLibrary[index].read = "not read"
+                bookReadLabel.textContent = "Not Read";
+                console.log(bookReadLabel)
             }
         }
     }
