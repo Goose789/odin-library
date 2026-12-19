@@ -1,0 +1,101 @@
+body {
+    background-color: #101828;
+    color: white;
+    margin: 20px 50px;
+}
+
+p {
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  margin : 0;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+h1,
+.addBook {
+  grid-area: 1 / 1;
+}
+
+h1 {
+  justify-self: center;
+}
+
+.addBook{
+  justify-self: end;
+  margin-right: 50px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    justify-content: center;
+    gap: 12px;
+}
+
+.grid-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 10px;
+    background-color: #1E2939;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.bookDeleteButton {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  align-self: flex-end;
+}
+
+#addBookDialog {
+    color: white;
+    background-color: #1E2939;
+    border: none;
+    border-radius: 5px;
+}
+
+span {
+  color: #F9256A;
+}
+
+.formGridContainer {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 5px;
+}
+
+.formInputs {
+    display: grid;
+    grid-template-columns: 0.6fr 1fr;
+}
+
+.formButtons {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.formButtons > button {
+  grid-area: 1/1;
+}
+
+.formButtons button:first-child {
+  justify-self: center;
+}
+
+.formButtons button:last-child {
+  justify-self: right;
+}
+

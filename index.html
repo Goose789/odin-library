@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="javascript.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <h1>Library of Babel</h1>
+        <button class="addBook" command="show-modal" commandfor="addBookDialog">+</button>
+        <dialog id="addBookDialog">
+            <form class="formGridContainer">
+                <div class="formInputs">
+                    <label for="book-title">Book Title: <span>*</span></label>
+                    <input id="book-title" type="text" name="title" required>
+                </div>
+                <div class="formInputs">
+                    <label for="book-author">Author: <span>*</span></label>
+                    <input id="book-author" type="text" name="author" required>
+                </div>
+                <div class="formInputs">
+                    <label for="book-pages">Pages: <span>*</span></label>
+                    <input id="book-pages" type="text" name="pages" required>
+                </div>
+                <div class="formCheckBox">
+                    <label>
+                        <input type="checkbox" id="read" name="read" value="yes">
+                        I've read the book
+                    </label>
+                </div>
+                <div class="formButtons">
+                    <button type="submit" class="submitAddBookForm">Add Book</button>
+                    <button type="button" commandfor="addBookDialog" command="close">x</button>
+                </div>
+            </form>
+        </dialog>
+    </header>
+    <div class="grid-container">
+    </div>
+</body>
+</html>
